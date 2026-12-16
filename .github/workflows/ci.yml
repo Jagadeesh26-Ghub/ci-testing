@@ -1,0 +1,30 @@
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  dev:
+    uses: ./.github/workflows/test-template.yml
+    with:
+      environment: dev
+      coverage-min: 80
+
+  prod:
+    needs: dev
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/test-template.yml
+    with:
+      environment: prod
+      coverage-min: 90
+      python-version: "3.12"
