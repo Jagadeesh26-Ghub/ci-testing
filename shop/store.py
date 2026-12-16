@@ -7,6 +7,12 @@ class OrderStore:
         self.next_id = 1
 
     def place_order(self, unit_cents, qty, tax_class="standard"):
+        if unit_cents <= 0:
+           raise ValueError("unit price must be greater than zero")
+
+        if qty <= 0:
+           raise ValueError("quantity must be greater than zero")
+        
         order = {
             "id": self.next_id,
             "unit_cents": unit_cents,

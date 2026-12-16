@@ -45,3 +45,32 @@ def test_get_missing_order():
 
     with pytest.raises(KeyError):
         store.get_order(999)
+
+def test_place_order_rejects_zero_price():
+    store = OrderStore()
+
+    with pytest.raises(
+        ValueError,
+        match="unit price must be greater than zero"
+    ):
+        store.place_order(unit_cents=0, qty=2)
+
+
+def test_place_order_rejects_negative_price():
+    store = OrderStore()
+
+    with pytest.raises(
+        ValueError,
+        match="unit price must be greater than zero"
+    ):
+        store.place_order(unit_cents=-100, qty=2)
+
+
+def test_place_order_rejects_zero_quantity():
+    store = OrderStore()
+
+    with pytest.raises(
+        ValueError,
+        match="quantity must be greater than zero"
+    ):
+        store.place_order(unit_cents=1000, qty=0)
