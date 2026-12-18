@@ -1,4 +1,3 @@
-
 import pytest
 
 from shop.store import OrderStore
@@ -74,6 +73,3 @@ def test_place_order_rejects_zero_quantity():
         match="quantity must be greater than zero"
     ):
         store.place_order(unit_cents=1000, qty=0)
-
-def test_temporary_ci_failure():
-    assert 1 == 2
